@@ -1,0 +1,35 @@
+name: Import PG Media site files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download site archive
+        run: |
+          curl -L --fail --retry 3 --retry-delay 5 -o site.zip "https://tmpfiles.org/dl/1798102590.86ac656ac120bf92/woAOmqRdLrYS/pg-media-website.zip"
+          file site.zip
+
+      - name: Unpack files into the repository
+        run: |
+          unzip -q site.zip
+          cp -a pg-media-website/. .
+          rm -rf pg-media-website site.zip README.md
+
+      - name: Commit and push the files
+        run: |
+          git config user.name "PrashPrash-do"
+          git config user.email "117983131+PrashPrash-do@users.noreply.github.com"
+          git add -A
+          git commit -m "Import PG Media website files" -m "Add the complete PG Media website source, images and fonts."
+          git push origin HEAD:main
