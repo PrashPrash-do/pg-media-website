@@ -12,7 +12,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/images/hero.jpg" as="image" type="image/jpeg" />
     <script>
       document.documentElement.classList.add('js');
     </script>
@@ -93,6 +92,12 @@
 
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <div class="cursor-liquid" aria-hidden="true">
+      <span class="cursor-liquid__blob"></span>
+      <span class="cursor-liquid__blob"></span>
+      <span class="cursor-liquid__blob"></span>
+    </div>
+
     <header class="site-header">
       <div class="container nav-wrap">
         <a class="brand" href="#hero" aria-label="PG Media home">
@@ -120,12 +125,66 @@
     <main id="main">
       <!-- ============ HERO ============ -->
       <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-media" aria-hidden="true">
-          <img src="/images/hero.jpg" alt="" width="1392" height="752" fetchpriority="high" />
+        <div class="hero-bg" aria-hidden="true">
+          <span class="hero-blob hero-blob--a"></span>
+          <span class="hero-blob hero-blob--b"></span>
+          <span class="hero-blob hero-blob--c"></span>
+          <span class="hero-beam hero-beam--a"></span>
+          <span class="hero-beam hero-beam--b"></span>
+          <span class="hero-grid"></span>
+          <span class="hero-spot"></span>
+          <span class="hero-grain"></span>
         </div>
-        <button class="camera-hotspot" type="button" aria-label="Take a photo with the camera">
+
+        <div class="camera-stage">
+          <button class="camera-button" type="button" aria-label="Take a photo with the camera">
+            <span class="cam-scene" aria-hidden="true">
+              <span class="cam">
+                <span class="cam-face cam-back"></span>
+                <span class="cam-face cam-left"></span>
+                <span class="cam-face cam-right"></span>
+                <span class="cam-face cam-top"></span>
+                <span class="cam-face cam-bottom"></span>
+                <span class="cam-face cam-front">
+                  <span class="cam-plate"></span>
+                  <span class="cam-leather"></span>
+                  <span class="cam-vf"></span>
+                  <span class="cam-badge">PG</span>
+                  <span class="cam-grip"></span>
+                </span>
+                <span class="cam-hump">
+                  <span class="hump-face hump-back"></span>
+                  <span class="hump-face hump-left"></span>
+                  <span class="hump-face hump-right"></span>
+                  <span class="hump-face hump-top"></span>
+                  <span class="hump-face hump-front"></span>
+                </span>
+                <span class="cam-shutter"></span>
+                <span class="cam-dial"></span>
+                <span class="cam-lens">
+                  <span class="lens-base"></span>
+                  <span class="lens-ring" style="--i: 0"></span>
+                  <span class="lens-ring" style="--i: 1"></span>
+                  <span class="lens-ring" style="--i: 2"></span>
+                  <span class="lens-ring" style="--i: 3"></span>
+                  <span class="lens-ring" style="--i: 4"></span>
+                  <span class="lens-ring" style="--i: 5"></span>
+                  <span class="lens-ring" style="--i: 6"></span>
+                  <span class="lens-ring" style="--i: 7"></span>
+                  <span class="lens-ring" style="--i: 8"></span>
+                  <span class="lens-ring" style="--i: 9"></span>
+                  <span class="lens-ring" style="--i: 10"></span>
+                  <span class="lens-ring lens-ring--cap" style="--i: 11"></span>
+                  <span class="lens-glass" style="--i: 12"></span>
+                  <span class="lens-glint" style="--i: 13"></span>
+                </span>
+              </span>
+              <span class="cam-ground"></span>
+            </span>
+          </button>
           <span class="camera-hint" aria-hidden="true">Click to snap</span>
-        </button>
+        </div>
+        <div class="camera-sparks" aria-hidden="true"></div>
         <div class="camera-flash" aria-hidden="true"></div>
 
         <div class="container hero-top">
@@ -157,7 +216,7 @@
       <!-- ============ WHO WE HELP ============ -->
       <section class="industries" aria-labelledby="industries-title">
         <div class="container">
-          <div class="section-heading center reveal">
+          <div class="section-heading center reveal clip-wipe">
             <p class="eyebrow">Who we help</p>
             <h2 id="industries-title">Big plans? <em>Good.</em> You're in the right place.</h2>
             <p class="section-lede">
@@ -213,7 +272,7 @@
       <!-- ============ SERVICES ============ -->
       <section class="services" id="services" aria-labelledby="services-title">
         <div class="container">
-          <div class="services-head reveal">
+          <div class="services-head reveal clip-wipe">
             <div class="heading-copy">
               <p class="eyebrow">Our services</p>
               <h2 id="services-title">One team. <em>Every growth channel.</em></h2>
@@ -475,7 +534,7 @@
       <!-- ============ WORK ============ -->
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="container">
-          <div class="section-heading center reveal">
+          <div class="section-heading center reveal clip-wipe">
             <p class="eyebrow">Selected work</p>
             <h2 id="work-title">Proof, not <em>promises.</em></h2>
             <p class="section-lede">
@@ -551,7 +610,7 @@
       <!-- ============ PROCESS ============ -->
       <section class="process" id="process" aria-labelledby="process-title">
         <div class="container">
-          <div class="process-head reveal">
+          <div class="process-head reveal clip-wipe">
             <div>
               <p class="eyebrow">How we work</p>
               <h2 id="process-title">Simple process.<br /><em>Serious momentum.</em></h2>
@@ -589,7 +648,7 @@
       <!-- ============ FAQ ============ -->
       <section class="faq" id="faq" aria-labelledby="faq-title">
         <div class="container">
-          <div class="faq-head reveal">
+          <div class="faq-head reveal clip-wipe">
             <p class="eyebrow">FAQ</p>
             <h2 id="faq-title">Questions? <em>Good.</em></h2>
             <p>Straight answers on how we work, how fast we move and what you can expect.</p>
@@ -648,7 +707,7 @@
 
             <div class="contact-direct">
               <span>Prefer email?</span>
-              <a href="mailto:hello@pgmedia.agency">hello@pgmedia.agency</a>
+              <a href="mailto:pgmedia192004@gmail.com">pgmedia192004@gmail.com</a>
             </div>
           </div>
 
@@ -706,7 +765,7 @@
               <span class="brand-word">PG <em>Media</em></span>
             </a>
             <p>Creative growth studio. Video, ads, campaigns, marketing and social media — under one roof.</p>
-            <p class="footer-email"><a href="mailto:hello@pgmedia.agency">hello@pgmedia.agency</a></p>
+            <p class="footer-email"><a href="mailto:pgmedia192004@gmail.com">pgmedia192004@gmail.com</a></p>
           </div>
 
           <div class="footer-col">
