@@ -157,21 +157,25 @@ document.querySelectorAll('[data-year]').forEach((el) => {
 
 /* ---------- Hero background: pointer spotlight ---------- */
 const hero = document.querySelector('.hero');
+const heroSpot = hero?.querySelector('.hero-spot');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-if (hero) {
-  hero.addEventListener(
-    'pointermove',
-    (event) => {
-      const rect = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-      hero.style.setProperty('--my', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
-    },
-    { passive: true }
-  );
+if (hero && heroSpot && finePointer && !reduceMotion) {
+  const moveSpot = (clientX, clientY) => {
+    const rect = hero.getBoundingClientRect();
+    const dx = clientX - (rect.left + rect.width * 0.5);
+    const dy = clientY - (rect.top + rect.height * 0.42);
+    heroSpot.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+  hero.addEventListener('pointermove', (event) => {
+    if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    moveSpot(event.clientX, event.clientY);
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { heroSpot.style.transform = 'translate3d(0, 0, 0)'; });
+  hero.addEventListener('pointercancel', () => { heroSpot.style.transform = 'translate3d(0, 0, 0)'; });
 }
 
 /* ---------- Hero camera: real 3D object, idle fidget, pointer tilt, click kick + burst ---------- */
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const camButton = hero?.querySelector('.camera-button');
 const camEl = hero?.querySelector('.cam');
 const camHint = hero?.querySelector('.camera-hint');
