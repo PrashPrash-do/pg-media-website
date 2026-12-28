@@ -380,3 +380,130 @@ if (liquid && finePointer && !reduceMotion) {
   document.addEventListener('mouseleave', () => liquid.classList.remove('is-on'));
   document.addEventListener('mouseenter', () => liquid.classList.add('is-on'));
 }
+
+/* ---------- Particle text: the gold headline word assembles, and scatters under the pointer ---------- */
+const particleWord = document.querySelector('.hero h1 em');
+
+if (particleWord && !reduceMotion) {
+  document.fonts.ready.then(() => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    canvas.className = 'particle-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    particleWord.appendChild(canvas);
+
+    const PAD = 60; // room around the word for scattered particles
+    const pointer = { x: -9999, y: -9999 };
+    let particles = [];
+    let raf = 0;
+    let releaseTimer = 0;
+
+    // Redraw the word off screen and turn its solid pixels into particle "homes".
+    const build = () => {
+      const style = getComputedStyle(particleWord);
+      const width = particleWord.offsetWidth + PAD * 2;
+      const height = particleWord.offsetHeight + PAD * 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      canvas.style.left = canvas.style.top = `${-PAD}px`;
+
+      const off = document.createElement('canvas');
+      off.width = width;
+      off.height = height;
+      const o = off.getContext('2d', { willReadFrequently: true });
+      o.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      if ('letterSpacing' in o) o.letterSpacing = style.letterSpacing;
+      o.textBaseline = 'alphabetic';
+      const text = particleWord.textContent.trim();
+      const m = o.measureText(text);
+      const box = particleWord.offsetHeight;
+      const baseline = PAD + (box + m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+      o.fillText(text, PAD, baseline);
+
+      const data = o.getImageData(0, 0, width, height).data;
+      const gap = width > 420 ? 3 : 2;
+      particles = [];
+      for (let y = 0; y < height; y += gap) {
+        for (let x = 0; x < width; x += gap) {
+          if (data[(y * width + x) * 4 + 3] > 128) {
+            particles.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, size: gap * 0.8 });
+          }
+        }
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = style.color;
+    };
+
+    const draw = () => {
+      let moving = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 48 && dist > 0.1) {
+          const force = (48 - dist) / 48;
+          p.vx += (dx / dist) * force * 2.6;
+          p.vy += (dy / dist) * force * 2.6;
+        }
+        p.vx = (p.vx + (p.hx - p.x) * 0.045) * 0.84;
+        p.vy = (p.vy + (p.hy - p.y) * 0.045) * 0.84;
+        p.x += p.vx;
+        p.y += p.vy;
+        if (Math.abs(p.x - p.hx) + Math.abs(p.y - p.hy) > 0.6 || Math.abs(p.vx) + Math.abs(p.vy) > 0.1) moving = true;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+      // At rest, hand back to the real (crisp, selectable) text.
+      if (moving) {
+        raf = requestAnimationFrame(draw);
+      } else {
+        raf = 0;
+        particleWord.classList.remove('is-particles');
+      }
+    };
+
+    const start = () => {
+      particleWord.classList.add('is-particles');
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+
+    const scatter = (amount) => {
+      for (const p of particles) {
+        p.x = p.hx + (Math.random() - 0.5) * amount;
+        p.y = p.hy + (Math.random() - 0.5) * amount;
+      }
+      start();
+    };
+
+    const track = (event) => {
+      window.clearTimeout(releaseTimer);
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left;
+      pointer.y = event.clientY - rect.top;
+      start();
+      // Touch has no "leave", so let go after a moment.
+      if (event.pointerType === 'touch') releaseTimer = window.setTimeout(release, 500);
+    };
+    const release = () => {
+      pointer.x = pointer.y = -9999;
+    };
+
+    particleWord.addEventListener('pointermove', track, { passive: true });
+    particleWord.addEventListener('pointerdown', track, { passive: true });
+    particleWord.addEventListener('pointerleave', release);
+
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      build();
+    });
+
+    build();
+    scatter(90);
+  });
+}
